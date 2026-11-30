@@ -404,6 +404,12 @@ a {
   min-width: 0;
   object-fit: cover;
   object-position: center;
+  cursor: zoom-in;
+}
+
+.gallery-image img:focus-visible {
+  outline: 4px solid var(--color-ivory);
+  outline-offset: -4px;
 }
 
 .gallery-image--team img {
@@ -417,7 +423,7 @@ a {
   bottom: 12px;
   z-index: 1;
   color: var(--color-dark);
-  background: rgb(255 255 255 / 88%);
+  background: rgb(255 255 255 / 99%);
 }
 
 .gallery-image--training {
@@ -471,6 +477,88 @@ a {
   color: #666;
   font-size: 0.95rem;
   line-height: 1.6;
+}
+
+.image-viewer {
+  position: fixed;
+  width: min(1000px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  padding: 56px 64px 24px;
+  overflow: visible;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 12px;
+  background: #f5f5f3;
+  color: var(--color-dark);
+}
+
+.image-viewer::backdrop {
+  background: rgb(245 245 243 / 92%);
+}
+
+.image-viewer-figure {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin: 0;
+}
+
+.image-viewer-photo {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 150px);
+  object-fit: contain;
+}
+
+.image-viewer-caption {
+  color: #4b4b4b;
+  text-align: center;
+}
+
+.image-viewer-close,
+.image-viewer-nav {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid #d3d3d0;
+  border-radius: 50%;
+  background: #e5e5e2;
+  color: var(--color-dark);
+  font: inherit;
+  cursor: pointer;
+}
+
+.image-viewer-close:hover,
+.image-viewer-nav:hover {
+  background: var(--color-red);
+}
+
+.image-viewer-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 1.7rem;
+}
+
+.image-viewer-nav {
+  position: absolute;
+  top: 50%;
+  font-size: 2rem;
+  transform: translateY(-50%);
+}
+
+.image-viewer-previous {
+  left: 10px;
+}
+
+.image-viewer-next {
+  right: 10px;
+}
+
+.image-viewer button:focus-visible {
+  outline: 3px solid var(--color-red);
+  outline-offset: 3px;
 }
 
 .goals-section {
@@ -687,6 +775,10 @@ a {
 
   .contact-field--full {
     grid-column: auto;
+  }
+
+  .image-viewer {
+    padding: 56px 48px 20px;
   }
 }
 
